@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Doesn't Everyone Agree?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f5ef;
+  --bg2: #f0ebe0;
+  --surface: #e8e1d4;
+  --ink: #1c1814;
+  --ink-mid: #5c5040;
+  --ink-dim: #9c8c70;
+  --border: rgba(28,24,20,0.1);
+  --border-hi: rgba(28,24,20,0.18);
+  --teal: #1a5a50;
+  --teal-dim: rgba(26,90,80,0.08);
+  --teal-hi: rgba(26,90,80,0.16);
+  --red: #9a2010;
+  --red-dim: rgba(154,32,16,0.08);
+  --amber: #c07a10;
+  --amber-dim: rgba(192,122,16,0.08);
+  --display: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.8; mix-blend-mode: multiply;
+}
+
+.screen { display: none; position: relative; z-index: 1; }
+.screen.active { display: block; }
+
+/* ── INTRO ── */
+#intro {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+#intro.active { display: flex; }
+
+.intro-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  border-bottom: 2px solid var(--ink);
+}
+
+.intro-left {
+  padding: clamp(3rem,7vw,6rem) clamp(1.5rem,5vw,4rem) clamp(2rem,4vw,3rem);
+  border-right: 1px solid var(--border-hi);
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.eyebrow::before {
+  content: ''; display: block;
+  width: 20px; height: 1px;
+  background: var(--teal); flex-shrink: 0;
+}
+
+.intro-title {
+  font-family: var(--display);
+  font-size: clamp(3rem,7vw,6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.intro-title em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.intro-rule {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(0.95rem,1.6vw,1.15rem);
+  color: var(--ink-mid);
+  line-height: 1.6;
+  max-width: 46ch;
+  margin-bottom: 2rem;
+}
+
+.intro-rule strong { font-style: normal; color: var(--ink); }
+
+.intro-meta {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  display: flex; gap: 1.5rem; flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.intro-meta span::before { content: '—'; margin-right: 0.4rem; }
+
+.btn-begin {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--ink);
+  border: none;
+  padding: 13px 22px;
+  cursor: pointer;
+  transition: background 0.15s;
+  align-self: flex-start;
+}
+.btn-begin:hover { background: var(--teal); }
+.btn-begin::after { content: '→'; font-size: 1rem; }
+
+/* intro right — the taxonomy */
+.intro-right {
+  padding: clamp(2rem,4vw,3rem);
+  background: var(--bg2);
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 1px;
+}
+
+.type-card {
+  background: var(--bg);
+  padding: 1.1rem 1.3rem;
+  border-left: 3px solid transparent;
+}
+.type-card.genuine { border-left-color: var(--teal); }
+.type-card.manufactured { border-left-color: var(--red); }
+.type-card.values { border-left-color: var(--amber); }
+.type-card.identity { border-left-color: var(--ink-dim); }
+
+.type-label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.type-card.genuine .type-label { color: var(--teal); }
+.type-card.manufactured .type-label { color: var(--red); }
+.type-card.values .type-label { color: var(--amber); }
+.type-card.identity .type-label { color: var(--ink-dim); }
+
+.type-name {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.type-desc {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 1.5;
+}
+
+.intro-footer {
+  padding: 1rem clamp(1.5rem,5vw,4rem);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+
+.intro-footer-q {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-dim);
+}
+
+/* ── CASE SCREEN ── */
+#case-screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+}
+#case-screen.active { display: flex; }
+
+.case-bar {
+  padding: 12px clamp(1.5rem,5vw,4rem);
+  border-bottom: 1px solid var(--border-hi);
+  background: var(--bg2);
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+}
+
+.case-bar-title {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.case-bar-right {
+  display: flex; align-items: center; gap: 1.5rem;
+}
+
+.case-label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.progress-track {
+  width: 100px; height: 2px;
+  background: var(--border-hi); position: relative;
+}
+.progress-fill {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  background: var(--teal); transition: width 0.4s ease;
+}
+
+/* case body */
+.case-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+}
+
+.case-main {
+  padding: clamp(2rem,4vw,3rem) clamp(1.5rem,4vw,3rem);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.case-type-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 3px 8px;
+  margin-bottom: 0.75rem;
+}
+.badge-genuine { background: var(--teal-dim); color: var(--teal); }
+.badge-manufactured { background: var(--red-dim); color: var(--red); }
+.badge-values { background: var(--amber-dim); color: var(--amber); }
+.badge-identity { background: var(--surface); color: var(--ink-dim); }
+
+.case-headline {
+  font-family: var(--display);
+  font-size: clamp(1.8rem,3.5vw,2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.case-deck {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(0.95rem,1.5vw,1.1rem);
+  color: var(--ink-mid);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  max-width: 52ch;
+}
+
+.case-narrative {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.case-pullquote {
+  border-left: 3px solid var(--teal);
+  padding: 0.9rem 1.2rem;
+  background: var(--teal-dim);
+  margin: 1.5rem 0;
+}
+
+.case-pq-text {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 0.4rem;
+}
+
+.case-pq-cite {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* three-column structure */
+.case-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 1.5rem;
+}
+
+.case-col {
+  background: var(--bg);
+  padding: 1rem 1.1rem;
+}
+
+.col-label {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-hi);
+}
+.col-label.what { color: var(--ink-dim); }
+.col-label.who { color: var(--teal); }
+.col-label.cost { color: var(--red); }
+
+.col-body {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 0.82rem;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* sidebar */
+.case-sidebar {
+  padding: clamp(2rem,4vw,3rem) clamp(1.2rem,3vw,2.5rem);
+  background: var(--bg2);
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+.sidebar-label {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-top: 1px solid var(--border-hi);
+  padding-top: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.stance-group { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+.stance-btn {
+  background: var(--bg);
+  border: none;
+  padding: 12px 14px;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink-mid);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  line-height: 1.45;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.stance-btn::before {
+  content: '';
+  display: block; flex-shrink: 0;
+  width: 9px; height: 9px;
+  border: 1px solid var(--border-hi); margin-top: 4px;
+  transition: all 0.12s;
+}
+.stance-btn:hover { background: var(--surface); color: var(--ink); }
+
+.stance-btn.sel-genuine { background: var(--teal-dim); color: var(--ink); border-left: 3px solid var(--teal); }
+.stance-btn.sel-genuine::before { background: var(--teal); border-color: var(--teal); }
+.stance-btn.sel-manufactured { background: var(--red-dim); color: var(--ink); border-left: 3px solid var(--red); }
+.stance-btn.sel-manufactured::before { background: var(--red); border-color: var(--red); }
+.stance-btn.sel-values { background: var(--amber-dim); color: var(--ink); border-left: 3px solid var(--amber); }
+.stance-btn.sel-values::before { background: var(--amber); border-color: var(--amber); }
+.stance-btn.sel-complex { background: var(--surface); color: var(--ink); border-left: 3px solid var(--ink-dim); }
+.stance-btn.sel-complex::before { background: var(--ink-dim); border-color: var(--ink-dim); }
+
+.reflection-area {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-hi);
+  font-family: var(--sans);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.6;
+  padding: 8px 0;
+  resize: none;
+  min-height: 60px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.reflection-area:focus { border-bottom-color: var(--teal); }
+.reflection-area::placeholder { color: var(--ink-dim); }
+
+.btn-advance {
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--ink);
+  border: none;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: 100%;
+  margin-top: auto;
+}
+.btn-advance:hover { background: var(--teal); }
+.btn-advance:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-advance:disabled:hover { background: var(--ink); }
+
+/* ── PATTERN SCREEN ── */
+#pattern-screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+}
+#pattern-screen.active { display: flex; }
+
+.pattern-bar {
+  padding: 12px clamp(1.5rem,5vw,4rem);
+  border-bottom: 1px solid var(--border-hi);
+  background: var(--bg2);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.pattern-bar-title {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.95rem; color: var(--ink);
+}
+
+.pattern-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pattern-left {
+  padding: clamp(2rem,4vw,3.5rem) clamp(1.5rem,5vw,4rem);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+}
+
+.pattern-eyebrow {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 0.75rem;
+}
+
+.pattern-headline {
+  font-family: var(--display);
+  font-size: clamp(2rem,4.5vw,3.5rem);
+  line-height: 0.95; letter-spacing: -0.02em;
+  color: var(--ink); margin-bottom: 1.5rem;
+}
+
+.pattern-body-text {
+  font-family: var(--sans); font-weight: 300;
+  font-size: 0.9rem; color: var(--ink-mid);
+  line-height: 1.8; margin-bottom: 1.2rem;
+}
+.pattern-body-text strong { color: var(--ink); font-weight: 500; }
+
+/* taxonomy table */
+.taxonomy-table {
+  width: 100%; border-collapse: collapse;
+  border: 1px solid var(--border); margin-bottom: 1.5rem;
+}
+.taxonomy-table th {
+  font-family: var(--mono); font-size: 0.54rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 8px 12px; background: var(--ink);
+  color: var(--bg); text-align: left;
+  border-bottom: 1px solid var(--border-hi);
+}
+.taxonomy-table td {
+  font-family: var(--sans); font-size: 0.8rem;
+  font-weight: 300;
+  padding: 9px 12px; border-bottom: 1px solid var(--border);
+  color: var(--ink-mid); vertical-align: top; line-height: 1.5;
+}
+.taxonomy-table td:first-child {
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--ink); letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.taxonomy-table tr:last-child td { border-bottom: none; }
+
+.pattern-knife {
+  background: var(--teal-dim);
+  border-left: 3px solid var(--teal);
+  padding: 1rem 1.3rem;
+  margin-top: auto;
+}
+.pattern-knife-q {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 0.4rem;
+}
+.pattern-knife-note {
+  font-family: var(--sans); font-weight: 300;
+  font-size: 0.8rem; color: var(--ink-mid); line-height: 1.6;
+}
+
+/* right side */
+.pattern-right {
+  padding: clamp(2rem,4vw,3.5rem) clamp(1.5rem,4vw,3rem);
+  background: var(--bg2);
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+.record-label {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-dim); border-top: 1px solid var(--border-hi);
+  padding-top: 0.5rem; margin-bottom: 0.6rem;
+}
+
+.record-items { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 1.5rem; }
+.record-item { background: var(--bg); padding: 10px 13px; }
+.record-case { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 3px; }
+.record-stance { font-family: var(--sans); font-style: italic; font-weight: 300; font-size: 0.8rem; color: var(--ink-mid); line-height: 1.4; }
+
+.closing-label {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-dim); border-top: 1px solid var(--border-hi);
+  padding-top: 0.5rem; margin-bottom: 0.6rem;
+}
+
+.closing-question {
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  line-height: 1.1; color: var(--ink);
+  margin-bottom: 0.75rem; letter-spacing: -0.01em;
+}
+
+.closing-sub {
+  font-family: var(--sans); font-weight: 300; font-style: italic;
+  font-size: 0.82rem; color: var(--ink-mid);
+  line-height: 1.65; margin-bottom: 1rem;
+}
+
+.closing-opts { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 1.5rem; }
+
+.closing-opt {
+  background: var(--bg); border: none;
+  padding: 11px 14px; text-align: left;
+  font-family: var(--sans); font-style: italic; font-weight: 300;
+  font-size: 0.8rem; color: var(--ink-mid);
+  cursor: pointer; transition: background 0.12s, color 0.12s;
+  line-height: 1.45; display: flex; gap: 10px; align-items: flex-start;
+}
+.closing-opt::before {
+  content: ''; display: block; flex-shrink: 0;
+  width: 8px; height: 8px;
+  border: 1px solid var(--border-hi); margin-top: 3px;
+}
+.closing-opt:hover { background: var(--surface); color: var(--ink); }
+.closing-opt.selected { background: var(--teal-dim); color: var(--ink); border-left: 3px solid var(--teal); }
+.closing-opt.selected::before { background: var(--teal); border-color: var(--teal); }
+
+.disc-box {
+  background: var(--ink); padding: 18px 20px; margin-top: auto;
+}
+.disc-label {
+  font-family: var(--mono); font-size: 0.54rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: #6a6040; margin-bottom: 0.75rem;
+}
+.disc-q {
+  font-family: var(--sans); font-style: italic; font-weight: 300;
+  font-size: 0.82rem; color: #b0a880;
+  line-height: 1.65; margin-bottom: 0.6rem;
+}
+
+.btn-restart {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-dim); background: none; border: none;
+  cursor: pointer; padding: 1rem 0 0;
+  transition: color 0.15s; display: block;
+}
+.btn-restart:hover { color: var(--ink); }
+
+@media (max-width: 800px) {
+  .intro-body { grid-template-columns: 1fr; }
+  .intro-right { border-top: 1px solid var(--border); }
+  .case-body { grid-template-columns: 1fr; }
+  .case-sidebar { border-top: 1px solid var(--border); }
+  .case-columns { grid-template-columns: 1fr; }
+  .pattern-body { grid-template-columns: 1fr; }
+  .pattern-right { border-top: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ INTRO ══════════════════════════════════════════════════ -->
+<div class="screen active" id="intro">
+  <div class="intro-body">
+    <div class="intro-left">
+      <div class="eyebrow">Science &amp; Technology · Themenfeld 8 · DSP Prague · Grades 11–12</div>
+      <h1 class="intro-title">Why Doesn't<br><em>Everyone</em><br>Agree?</h1>
+      <p class="intro-rule">
+        It sounds like a child's question. It turns out to be one of the hardest questions in politics. <strong>If something is true, why would anyone disagree?</strong> The answer is almost never: because they haven't seen the evidence.
+      </p>
+      <div class="intro-meta">
+        <span>Six cases</span>
+        <span>Real disputes</span>
+        <span>No innocent explanations</span>
+      </div>
+      <button class="btn-begin" onclick="startInstrument()">Begin</button>
+    </div>
+
+    <div class="intro-right">
+      <p style="font-family:var(--mono);font-size:0.56rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:0.75rem">Not all disagreements are the same</p>
+
+      <div class="type-card genuine">
+        <div class="type-label">Type 1 — Genuine scientific uncertainty</div>
+        <div class="type-name">The evidence is contested</div>
+        <div class="type-desc">Scientists disagree because the data is incomplete, methods differ, or interpretations legitimately vary. This is how science normally works.</div>
+      </div>
+
+      <div class="type-card manufactured" style="margin-top:1px">
+        <div class="type-label">Type 2 — Manufactured doubt</div>
+        <div class="type-name">The evidence is clear; the dispute is produced</div>
+        <div class="type-desc">Scientific consensus exists. The public controversy is funded and sustained by interests threatened by that consensus. Doubt is the product.</div>
+      </div>
+
+      <div class="type-card values" style="margin-top:1px">
+        <div class="type-label">Type 3 — Values disguised as facts</div>
+        <div class="type-name">The dispute is really about something else</div>
+        <div class="type-desc">People argue about evidence when they are actually arguing about identity, authority, or what kind of society they want to live in. Facts are proxies.</div>
+      </div>
+
+      <div class="type-card identity" style="margin-top:1px">
+        <div class="type-label">Type 4 — Complex cases</div>
+        <div class="type-name">Multiple types operating simultaneously</div>
+        <div class="type-desc">Most real disputes contain elements of all three. Classifying a dispute is itself a political act.</div>
+      </div>
+
+      <p style="font-family:var(--mono);font-size:0.54rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-dim);margin-top:0.75rem">Each case in this instrument asks you to classify the dispute — and to justify the classification.</p>
+    </div>
+  </div>
+
+  <div class="intro-footer">
+    <div class="intro-footer-q"><em>The interesting question is never who is right. It is why the disagreement exists, who benefits from it, and what it costs.</em></div>
+  </div>
+</div>
+
+<!-- ══ CASE SCREEN ════════════════════════════════════════════ -->
+<div class="screen" id="case-screen">
+  <div class="case-bar">
+    <div class="case-bar-title">Why Doesn't Everyone Agree?</div>
+    <div class="case-bar-right">
+      <div class="case-label" id="caseLabel">—</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-body">
+    <div class="case-main" id="caseMain">—</div>
+    <div class="case-sidebar" id="caseSidebar">—</div>
+  </div>
+</div>
+
+<!-- ══ PATTERN SCREEN ═════════════════════════════════════════ -->
+<div class="screen" id="pattern-screen">
+  <div class="pattern-bar">
+    <div class="pattern-bar-title">Why Doesn't Everyone Agree?</div>
+    <div style="font-family:var(--mono);font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim)">The Pattern · Revealed</div>
+  </div>
+
+  <div class="pattern-body">
+    <div class="pattern-left">
+      <div class="pattern-eyebrow">Six disputes. One recurring structure.</div>
+      <h2 class="pattern-headline">The Gap<br>Between<br>Knowing<br>and Believing.</h2>
+
+      <p class="pattern-body-text">Six disputes across a century. In every case, a gap opened between what the evidence showed and what the public believed. The gap took different forms. In some cases it was manufactured — funded, sustained, and deliberately widened by interests threatened by the knowledge. In others it was produced by identity, community, and the question of who has the authority to settle a factual dispute. In one case it was genuine uncertainty, exploited from multiple directions at once. <strong>The gap is never the same thing twice. But it is always there.</strong></p>
+
+      <p class="pattern-body-text">The mechanism varies. Sometimes it is funded directly — industry scientists, think tanks, press campaigns. Sometimes it operates through identity and authority: the dispute is really about who gets to decide, not about the evidence itself. Sometimes genuine uncertainty is amplified and exploited long after it has been resolved.</p>
+
+      <p class="pattern-body-text">The question to ask of any public dispute about scientific knowledge is not: <em>who is right?</em> It is: <strong>who benefits from the disagreement continuing?</strong> That question almost always has an answer — and the answer is almost never the people for whom the uncertainty is most costly.</p>
+
+      <table class="taxonomy-table">
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>Type of dispute</th>
+            <th>Who benefited from the doubt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tobacco</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic;color:var(--red)">Manufactured doubt</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic">Tobacco industry — four decades of sales</td>
+          </tr>
+          <tr>
+            <td>Sugar</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic;color:var(--red)">Manufactured doubt</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic">Sugar industry — decades of misdirected dietary guidelines</td>
+          </tr>
+          <tr>
+            <td>MMR vaccine</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic;color:var(--amber)">Fraud amplified by values</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic">Wakefield (financially); anti-authority movements (culturally)</td>
+          </tr>
+          <tr>
+            <td>Climate change</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic;color:var(--red)">Manufactured doubt + values</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic">Fossil fuel industry — decades of delayed regulation</td>
+          </tr>
+          <tr>
+            <td>Evolution</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic;color:var(--amber)">Values disguised as facts</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic">Religious and political identity — not an economic dispute</td>
+          </tr>
+          <tr>
+            <td>COVID origins</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic;color:var(--ink-dim)">Genuine uncertainty + political exploitation</td>
+            <td style="font-family:var(--sans);font-weight:300;font-style:italic">Multiple actors — geopolitical, partisan, institutional</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pattern-knife">
+        <div class="pattern-knife-q">The question to ask of any dispute: why does the gap between knowing and believing exist — and who benefits from it staying open?</div>
+        <div class="pattern-knife-note">In every manufactured doubt case, the people who benefit from uncertainty are not the same people who bear its costs. Smokers paid for tobacco uncertainty with their lungs. Communities near leaded petrol refineries paid with their children's development. The people who will pay for climate uncertainty are not the people who funded the doubt.</div>
+      </div>
+    </div>
+
+    <div class="pattern-right">
+      <div class="record-label">Your classifications</div>
+      <div class="record-items" id="recordItems"></div>
+
+      <div class="closing-label">The question that doesn't resolve</div>
+      <div class="closing-question">If you knew a dispute was manufactured, would it change how you argued?</div>
+      <p class="closing-sub">Choose the position closest to yours. Then identify what it costs you to hold it.</p>
+
+      <div class="closing-opts">
+        <button class="closing-opt" onclick="selectClosing(this)">Yes — knowing the dispute is manufactured means I should refuse to engage with it as though it were genuine.</button>
+        <button class="closing-opt" onclick="selectClosing(this)">No — the evidence has to be argued on its merits regardless of who funded the doubt. Dismissing an argument because of its source is a logical fallacy.</button>
+        <button class="closing-opt" onclick="selectClosing(this)">It depends on the audience — arguing the evidence is right in a scientific context; exposing the manufacture is right in a political one.</button>
+        <button class="closing-opt" onclick="selectClosing(this)">The distinction is harder to apply than it sounds — once I know the dispute might be manufactured, I can't always tell which disagreements are genuine.</button>
+      </div>
+
+      <div class="disc-box">
+        <div class="disc-label">For the room</div>
+        <div class="disc-q">Which case was hardest to classify? Why does classification feel important — or feel presumptuous?</div>
+        <div class="disc-q">In the tobacco and leaded petrol cases, the industry's own scientists knew the truth and suppressed it. What does it tell you about institutions that this was possible?</div>
+        <div class="disc-q">The evolution dispute and the climate dispute look similar on the surface. Are they the same kind of disagreement? What's different about them?</div>
+        <div class="disc-q" style="color:#d4c880;font-style:normal;font-size:0.86rem;border-top:1px solid #3a3420;padding-top:0.6rem;margin-top:0.4rem;">If AI can now generate convincing-sounding scientific claims at scale — what happens to the concept of manufactured doubt? Does it become easier to produce, or easier to detect?</div>
+      </div>
+
+      <button class="btn-restart" onclick="restart()">← Begin again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CASES = [
+  {
+    label: "Case 1 · Tobacco · 1950s–1990s",
+    badgeType: "manufactured",
+    badgeText: "Manufactured doubt",
+    headline: "Doubt Is Our Product",
+    deck: "The tobacco industry knew smoking caused cancer. It spent forty years making sure you weren't sure.",
+    narrative: `In 1953, executives from the major American tobacco companies met at the Plaza Hotel in New York. They had a problem: their own scientists had confirmed that cigarette smoke caused cancer. Their solution was not to change the product. It was to manufacture uncertainty about the science. The tobacco companies established the Tobacco Industry Research Committee, which produced scientific-sounding material designed to create the impression of ongoing legitimate debate. They hired scientists not to discover the truth but to cloud it. They placed op-eds in newspapers. They lobbied politicians. They used the language of scientific caution — "more research is needed," "the evidence is not conclusive" — to delay regulation for four decades. The 1969 internal memo from Brown & Williamson put it plainly: "Doubt is our product, since it is the best means of competing with the 'body of fact' that exists in the mind of the general public." By the time the scientific consensus became politically unavoidable, more than 100 million people had died from tobacco-related illnesses worldwide. The doubt was not free. Someone paid for it — just not the people who manufactured it.`,
+    quote: `"Doubt is our product, since it is the best means of competing with the body of fact that exists in the mind of the general public."`,
+    cite: "Brown & Williamson internal memo, 1969",
+    whatIsDisputed: "Whether smoking causes cancer, heart disease, and other serious illnesses.",
+    whoProducedDoubt: "The tobacco industry, through funded research designed to create the appearance of scientific uncertainty where none existed among independent scientists.",
+    whoPaidTheCost: "Smokers who died of preventable diseases. Their families. Public health systems. The people who could not make an informed decision because the information environment had been deliberately corrupted.",
+    stances: [
+      { label: "Classic manufactured doubt — the scientific consensus was clear and the industry knowingly suppressed it", type: "manufactured" },
+      { label: "Partially genuine — early uncertainty was real; the industry exploited it but did not entirely invent it", type: "complex" },
+      { label: "The more interesting question is how the industry sustained doubt for so long with so many people knowing", type: "complex" },
+      { label: "A template — every subsequent manufactured doubt campaign has used the same playbook", type: "manufactured" },
+    ]
+  },
+  {
+    label: "Case 2 · Sugar · 1950s–present",
+    badgeType: "manufactured",
+    badgeText: "Manufactured doubt",
+    headline: "Sugar!",
+    deck: "It sounds like food. The disruption landed in dietary science, public health policy, and forty years of official advice.",
+    narrative: `In 1972, British physiologist John Yudkin published Pure, White and Deadly — a direct argument that sugar, not fat, was the primary driver of heart disease and obesity. The evidence was substantial. The response from the sugar industry was immediate and systematic. Ancel Keys, the American physiologist who championed the fat hypothesis, led a sustained public campaign to discredit Yudkin — calling his work "a mountain of nonsense" and ensuring his findings were treated as fringe science. Keys had significant institutional influence. Yudkin's career did not survive the assault. He died largely discredited in 1995. In 2016, a paper in JAMA Internal Medicine revealed what had driven this. Documents showed that in the 1960s, the Sugar Research Foundation — the sugar industry's trade body — had paid Harvard scientists $6,500 (approximately $50,000 in today's money) to publish a literature review in a major scientific journal. The review minimised the evidence linking sugar to heart disease and emphasised fat as the culprit. The funding was not disclosed. The scientists published anyway. The review shaped dietary thinking for decades. The low-fat dietary guidelines that dominated Western health advice from the 1980s onward — and that drove the explosion of low-fat, high-sugar processed foods — were built on a scientific consensus that had been quietly purchased. Students eating ultra-processed food today are, in a direct and traceable sense, consuming the consequences of a funding decision made in 1967.`,
+    quote: `"The Sugar Research Foundation sponsored research that successfully cast doubt about the hazards of sucrose while promoting fat as the dietary culprit."`,
+    cite: "JAMA Internal Medicine, 2016 — revealing industry-funded Harvard research from 1967 that shaped dietary guidelines for decades",
+    whatIsDisputed: "Whether sugar is a primary driver of heart disease, obesity, and metabolic illness — or whether dietary fat is the main culprit.",
+    whoProducedDoubt: "The Sugar Research Foundation and the broader sugar industry, through funded research, suppression of inconvenient scientists, and the promotion of the fat hypothesis as an alternative explanation. The same PR architecture as tobacco.",
+    whoPaidTheCost: "Populations who followed low-fat dietary guidelines and consumed high-sugar processed foods instead. People with obesity and type 2 diabetes in the decades that followed. John Yudkin, whose career was destroyed for being correct. Scientists who self-censored rather than challenge a manufactured consensus.",
+    stances: [
+      { label: "Classic manufactured doubt — structurally identical to tobacco, with worse PR because sugar seems harmless", type: "manufactured" },
+      { label: "The most instructive case precisely because it sounds trivial — if doubt can be manufactured about sugar, it can be manufactured about anything", type: "manufactured" },
+      { label: "The dietary fat story is more complicated — Keys was not purely an industry instrument, and the science was genuinely uncertain in parts", type: "complex" },
+      { label: "The most personal case — students are living inside the consequences of this manufactured doubt every day", type: "complex" },
+    ]
+  },
+  {
+    label: "Case 3 · MMR Vaccine · 1998–present",
+    badgeType: "values",
+    badgeText: "Fraud + values",
+    headline: "The Paper That Wouldn't Die",
+    deck: "A fraudulent study was retracted. Its author was struck off. The doubt outlived the evidence.",
+    narrative: `In 1998, Andrew Wakefield published a study in The Lancet claiming to have found a link between the MMR vaccine and autism. The study involved twelve children. Wakefield had been paid £435,000 by lawyers seeking evidence for an MMR lawsuit before the study began — a conflict of interest he did not disclose. The data was manipulated. The ethical approvals had not been obtained. In 2010, The Lancet fully retracted the paper. In 2010, the General Medical Council struck Wakefield off the medical register, finding he had acted dishonestly and irresponsibly. None of this stopped the dispute. Measles outbreaks increased across Europe and the United States. In 2019 the UK lost its measles-free status for the first time in years. The paper had been fraudulent, but the doubt had found an audience that it served in ways the retraction could not address. For many parents, the dispute was never primarily about evidence — it was about trust in institutions, pharmaceutical companies, and government health authorities, all of which had given people reasons for suspicion before Wakefield arrived. The fraudulent paper gave existing distrust a scientific-sounding vessel. When the vessel was sunk, the distrust remained.`,
+    quote: `"The problem with the MMR scare is not that people are irrational. It is that institutions gave them reasons to distrust, and Wakefield gave that distrust a shape."`,
+    cite: "Ben Goldacre, Bad Science, 2008",
+    whatIsDisputed: "Whether the MMR vaccine causes or contributes to autism.",
+    whoProducedDoubt: "Andrew Wakefield, funded by lawyers seeking evidence for a lawsuit. Subsequently amplified by anti-authority movements, celebrity advocates, and social media.",
+    whoPaidTheCost: "Children who contracted measles, mumps, and rubella in preventable outbreaks. Children with autism, whose parents were given a false explanation and diverted from genuine support. Communities whose herd immunity fell below the threshold for protection.",
+    stances: [
+      { label: "Primarily a fraud case — the manufactured doubt began with a lie, even if it was later sustained by genuine distrust", type: "manufactured" },
+      { label: "The fraud succeeded because existing distrust of institutions was real — treating it as purely a misinformation problem misses that", type: "values" },
+      { label: "The most instructive case for understanding why retractions don't work — the doubt serves a function that the evidence cannot address", type: "complex" },
+      { label: "A values dispute: people are arguing about authority and trust, not about vaccine chemistry", type: "values" },
+    ]
+  },
+  {
+    label: "Case 4 · Climate Change · 1980s–present",
+    badgeType: "manufactured",
+    badgeText: "Manufactured doubt + values",
+    headline: "Exxon Knew",
+    deck: "The fossil fuel industry's own scientists confirmed climate change in the 1970s. The industry spent billions making sure you doubted it.",
+    narrative: `In 1977, a senior Exxon scientist told company management that there was "general scientific agreement" that burning fossil fuels was warming the planet and that the consequences could be catastrophic. Internal Exxon research through the 1970s and 1980s confirmed and refined this conclusion. In 1988, NASA scientist James Hansen testified to Congress that human-caused climate change was underway. Exxon's response was not to change its business. It was to fund and coordinate a network of think tanks, scientists, and politicians designed to manufacture public uncertainty about the very scientific consensus that its own researchers had confirmed. The tactics were borrowed directly from the tobacco playbook — some of the same PR firms were involved. By the early 2000s, the manufactured doubt had succeeded in making climate change politically controversial in the United States despite scientific consensus that had been stable for decades. The dispute became a marker of political identity: accepting the science meant accepting policies that threatened specific economic interests and a specific vision of society. By 2024, the scientific consensus was no longer seriously disputed by scientists anywhere. The public controversy, sustained for fifty years, had cost the world the decades of action that the science had been calling for since the 1970s.`,
+    quote: `"We have found ways to effectively communicate doubt about climate science... and confusion is an important part of our strategy."`,
+    cite: "American Petroleum Institute internal memo, 1998`,
+    whatIsDisputed: "Whether human activity is causing significant climate change and whether urgent action is required.",
+    whoProducedDoubt: "The fossil fuel industry — through funded think tanks, political lobbying, and coordinated PR — and subsequently political movements for whom climate denial became an identity marker.",
+    whoPaidTheCost: "People in climate-vulnerable regions facing floods, droughts, and displacement. Future generations. The global poor, who will bear the greatest costs of warming they did least to cause.",
+    stances: [
+      { label: "The largest manufactured doubt campaign in history — the scale and stakes are without precedent", type: "manufactured" },
+      { label: "Manufactured doubt merged with values — it is now impossible to fully separate the industrial PR from the cultural identity dispute", type: "complex" },
+      { label: "The most consequential case — the cost of the manufactured uncertainty will be paid by people not yet born", type: "manufactured" },
+      { label: "The case that proves the pattern from leaded petrol and tobacco operates at any scale — including civilisational", type: "manufactured" },
+    ]
+  },
+  {
+    label: "Case 5 · Evolution · 1859–present",
+    badgeType: "values",
+    badgeText: "Values disguised as facts",
+    headline: "What Is Actually Being Disputed?",
+    deck: "Evolution is not a live scientific controversy. It is a live cultural one. These are not the same thing.",
+    narrative: `Charles Darwin published On the Origin of Species in 1859. By the early twentieth century, the evidence for evolution through natural selection had become overwhelming across multiple independent fields — palaeontology, genetics, comparative anatomy, biogeography, molecular biology. There is no scientific controversy about whether evolution occurred. There is a sustained public controversy, primarily in the United States, about whether it should be taught as fact in schools. This is not a dispute about evidence. Biologists who dispute evolution do not exist in any meaningful scientific sense — the rare exceptions are so far outside the scientific mainstream as to constitute no serious challenge to the consensus. The people who dispute evolution in public are almost never disputing the fossil record or the genetic evidence. They are disputing the implications — for religious accounts of human origins, for the authority of religious institutions, for the moral status of human beings in a universe without design. The argument about evolution is a proxy argument about what kind of society people want to live in, what sources of authority they trust, and what account of human origins is compatible with their deepest convictions. Treating it as a dispute about evidence — and trying to win it with better evidence — has consistently failed. Because it is not a dispute about evidence.`,
+    quote: `"It is absolutely safe to say that if you meet somebody who claims not to believe in evolution, that person is ignorant, stupid, or insane — or wicked, but I'd rather not consider that."`,
+    cite: "Richard Dawkins, 1989 — a response that illustrates exactly why the dispute cannot be resolved by evidence alone",
+    whatIsDisputed: "Ostensibly: whether evolution is true. Actually: what account of human origins is authoritative, and who has the right to decide what children are taught.",
+    whoProducedDoubt: "In the US context: religious organisations, political movements, and textbook publishers. The doubt is sustained by community and identity, not by funding — which makes it structurally different from the tobacco and climate cases.",
+    whoPaidTheCost: "Students who receive inadequate science education. Scientific literacy broadly. The productive relationship between religious and scientific communities, which the dispute makes more difficult.",
+    stances: [
+      { label: "A values dispute through and through — no amount of better evidence will resolve it because it is not about evidence", type: "values" },
+      { label: "The most instructive case — it shows that the manufactured doubt framework does not cover every kind of disagreement", type: "complex" },
+      { label: "Dawkins's response is the wrong strategy — it treats a values dispute as an evidence dispute and makes it worse", type: "values" },
+      { label: "The dispute reveals something important: some disagreements about facts are really disagreements about authority", type: "complex" },
+    ]
+  },
+  {
+    label: "Case 6 · COVID Origins · 2020–present",
+    badgeType: "complex",
+    badgeText: "Genuine uncertainty + political exploitation",
+    headline: "When Real Uncertainty Gets Used",
+    deck: "The science was genuinely uncertain. The politics made it impossible to find out.",
+    narrative: `In early 2020, as SARS-CoV-2 spread globally, two hypotheses emerged about its origin: natural spillover from an animal reservoir, or a leak from a laboratory in Wuhan. Both were scientifically plausible. The question was genuinely uncertain — and remains partially unresolved. What happened next illustrates the most complex type of scientific dispute. In May 2020, a letter in The Lancet signed by twenty-seven scientists condemned "conspiracy theories" about a lab origin as dangerous misinformation. Several signatories had financial ties to the Wuhan Institute of Virology. The letter shaped media coverage and scientific discourse for more than a year. Meanwhile, the Trump administration was using lab-leak theories as a geopolitical weapon against China, associating the hypothesis with xenophobia and making scientists reluctant to investigate it seriously. In 2021, a WHO investigation into origins was compromised by Chinese government restrictions on access. By 2023, multiple US government agencies — including the FBI and the Department of Energy — had assessed that a lab origin was probable, though with low to moderate confidence. The scientific question had been contaminated by politics from both directions: those who dismissed the lab hypothesis to protect institutional relationships and those who promoted it as political ammunition. Genuine uncertainty was exploited by both sides — making it harder to investigate and harder to know what to believe.`,
+    quote: `"We may never know with certainty how SARS-CoV-2 originated. What we know is that the question became politically radioactive before the scientific investigation was complete."`,
+    cite: "Science, editorial, 2021",
+    whatIsDisputed: "Whether SARS-CoV-2 originated through natural spillover or through a laboratory incident in Wuhan.",
+    whoProducedDoubt: "Multiple actors: scientists with institutional conflicts of interest who dismissed a legitimate hypothesis; governments using the dispute as geopolitical ammunition; media that adopted positions without adequate epistemic humility.",
+    whoPaidTheCost: "The possibility of understanding the pandemic's origin — and therefore preventing the next one. Scientific institutions, whose credibility was damaged. The public, who could not trust either the consensus or its critics.",
+    stances: [
+      { label: "A genuinely uncertain case exploited by both sides — the most honest classification is that we don't know, and the politics made it harder to find out", type: "complex" },
+      { label: "The most important case for understanding how real uncertainty differs from manufactured uncertainty — and how the two can be confused", type: "complex" },
+      { label: "The institutional failure is the real story — scientific bodies allowed political considerations to shape their positions on an empirical question", type: "manufactured" },
+      { label: "A case where the framework itself reaches its limits — not all disputes fit neatly into genuine or manufactured", type: "complex" },
+    ]
+  }
+];
+
+let current = 0;
+let record = [];
+
+function startInstrument() {
+  document.getElementById('intro').classList.remove('active');
+  document.getElementById('case-screen').classList.add('active');
+  renderCase(0);
+}
+
+function renderCase(idx) {
+  const c = CASES[idx];
+  document.getElementById('progressFill').style.width = ((idx / CASES.length) * 100) + '%';
+  document.getElementById('caseLabel').textContent = c.label;
+
+  document.getElementById('caseMain').innerHTML = `
+    <span class="case-type-badge badge-${c.badgeType}">${c.badgeText}</span>
+    <h2 class="case-headline">${c.headline}</h2>
+    <p class="case-deck">${c.deck}</p>
+    <p class="case-narrative">${c.narrative}</p>
+    <div class="case-pullquote">
+      <div class="case-pq-text">"${c.quote}"</div>
+      <div class="case-pq-cite">${c.cite}</div>
+    </div>
+    <div class="case-columns">
+      <div class="case-col">
+        <div class="col-label what">What is disputed</div>
+        <div class="col-body">${c.whatIsDisputed}</div>
+      </div>
+      <div class="case-col">
+        <div class="col-label who">Who produced the doubt</div>
+        <div class="col-body">${c.whoProducedDoubt}</div>
+      </div>
+      <div class="case-col">
+        <div class="col-label cost">Who paid the cost</div>
+        <div class="col-body">${c.whoPaidTheCost}</div>
+      </div>
+    </div>
+  `;
+
+  const stanceHTML = c.stances.map(s =>
+    `<button class="stance-btn" data-type="${s.type}" onclick="selectStance(this,'${s.type}')">${s.label}</button>`
+  ).join('');
+
+  document.getElementById('caseSidebar').innerHTML = `
+    <div class="sidebar-section">
+      <div class="sidebar-label">How would you classify this dispute?</div>
+      <div class="stance-group">${stanceHTML}</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">One sentence — what this case tells you</div>
+      <textarea class="reflection-area" id="reflectionArea" placeholder="Anything. Even a question." rows="3"></textarea>
+    </div>
+    <button class="btn-advance" id="advanceBtn" onclick="advance()" disabled>
+      ${idx < CASES.length - 1 ? 'Next case →' : 'See the pattern →'}
+    </button>
+  `;
+
+  window.scrollTo(0, 0);
+}
+
+function selectStance(btn, type) {
+  document.querySelectorAll('.stance-btn').forEach(b => b.className = 'stance-btn');
+  btn.classList.add('sel-' + type);
+  const c = CASES[current];
+  const stance = c.stances.find(s => s.type === type && btn.textContent === s.label);
+  record[current] = {
+    headline: c.headline,
+    badgeText: c.badgeText,
+    stance: btn.textContent,
+  };
+  document.getElementById('advanceBtn').disabled = false;
+}
+
+function advance() {
+  const ref = document.getElementById('reflectionArea');
+  if (record[current] && ref) record[current].reflection = ref.value;
+  current++;
+  if (current >= CASES.length) showPattern();
+  else renderCase(current);
+}
+
+function showPattern() {
+  document.getElementById('case-screen').classList.remove('active');
+  document.getElementById('pattern-screen').classList.add('active');
+
+  const container = document.getElementById('recordItems');
+  container.innerHTML = '';
+  record.forEach(r => {
+    if (!r) return;
+    const div = document.createElement('div');
+    div.className = 'record-item';
+    div.innerHTML = `
+      <div class="record-case">${r.headline} · ${r.badgeText}</div>
+      <div class="record-stance">${r.stance}</div>
+    `;
+    container.appendChild(div);
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function selectClosing(btn) {
+  document.querySelectorAll('.closing-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function restart() {
+  current = 0; record = [];
+  document.getElementById('pattern-screen').classList.remove('active');
+  document.getElementById('case-screen').classList.remove('active');
+  document.getElementById('intro').classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
